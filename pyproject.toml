@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "englishpp"
+version = "0.1.1"
+description = "An offline-first English-to-Python desktop IDE"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PySide6-Essentials>=6.8,<7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-qt>=4.4,<5"]
+package = ["PyInstaller>=6.11,<7"]
+
+[project.gui-scripts]
+englishpp = "englishpp.app:main"
+
+[tool.setuptools.packages.find]
+include = ["englishpp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"
+markers = ["ollama: requires a locally installed Ollama model", "loopback: uses a local HTTP test server", "bundled: requires the installed CPU runtime and model"]
